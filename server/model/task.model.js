@@ -49,6 +49,29 @@ taskSchema.pre("save", function () {
 taskSchema.post("save", function (doc) {
     console.log("Task saved successfully:", doc._id);
 });
+taskSchema.pre("find", function () {
+    console.log("Finding tasks:", this.getFilter());
+});
+
+taskSchema.pre("findOne", function () {
+    console.log("Finding single task:", this.getFilter());
+});
+
+taskSchema.pre("updateOne", function () {
+    console.log("Updating task:", this.getFilter());
+});
+
+taskSchema.pre("updateMany", function () {
+    console.log("Updating multiple tasks:", this.getFilter());
+});
+
+taskSchema.pre("deleteOne", function () {
+    console.log("Deleting task:", this.getFilter());
+});
+
+taskSchema.pre("deleteMany", function () {
+    console.log("Deleting multiple tasks:", this.getFilter());
+});
 
 const Task = mongoose.model("Task", taskSchema);
 
